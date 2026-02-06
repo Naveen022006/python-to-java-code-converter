@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python to Java Converter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background-glow"></div>
+
+    <div class="app-container">
+        <header>
+            <div class="logo">🚀 Py2Java</div>
+            <p class="subtitle">AI-Powered Code Converter</p>
+        </header>
+
+        <main>
+            <div class="card input-section">
+                <h3><span class="icon">📂</span> Upload Python File</h3>
+                <div class="file-upload-wrapper">
+                    <input type="file" id="fileInput" accept=".py" class="file-input">
+                    <label for="fileInput" class="file-label">
+                        <span id="fileName">Choose a .py file...</span>
+                    </label>
+                </div>
+                <button onclick="convertCode()" class="btn-primary">
+                    Convert to Java ✨
+                </button>
+            </div>
+
+            <div class="card output-section">
+                <div class="output-header">
+                    <h3><span class="icon">☕</span> Java Output</h3>
+                    <button onclick="downloadJava()" class="btn-secondary" id="downloadBtn" disabled>
+                        Download .java
+                    </button>
+                </div>
+                <textarea id="output" readonly placeholder="// Converted code will appear here..."></textarea>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by Google Gemini</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Little helper to show filename
+        document.getElementById('fileInput').addEventListener('change', function (e) {
+            if (e.target.files[0]) {
+                document.getElementById('fileName').textContent = e.target.files[0].name;
+            }
+        });
+
+        // Enable download button when conversion is done
+        const originalConvert = window.convertCode;
+        window.convertCode = async function () {
+            document.getElementById('output').value = "Converting... please wait";
+            await originalConvert();
+            if (!document.getElementById('output').value.startsWith("Error")) {
+                document.getElementById('downloadBtn').disabled = false;
+            }
+        }
+    </script>
+</body>
+
+</html>
